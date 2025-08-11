@@ -1,0 +1,154 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[3]!./app/admin/section.module.css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************/
+.section_section__s2tb2 { display: grid; gap: 1rem; }
+.section_headerRow__I5Vft { display: flex; align-items: center; justify-content: space-between; }
+.section_list__bTRg5 { display: grid; gap: .5rem; }
+.section_item__4mqQp { display: flex; align-items: center; justify-content: space-between; padding: .75rem; background: #f9fafb; border-radius: .5rem; }
+.section_title__f2E7q { font-weight: 600; }
+.section_meta__GgdAF { font-size: .875rem; color: #4b5563; }
+.section_actions__gP_xN { display: flex; align-items: center; gap: .5rem; }
+.section_pager__fouPD { display: flex; align-items: center; gap: .5rem; justify-content: flex-end; }
+
+/* Extended layout used by categories page */
+.section_sectionWrap__Lenfa { display: grid; gap: 1rem; }
+.section_itemRow__7CgUz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+}
+.section_itemMain__zCAsa { display: flex; align-items: center; gap: 10px; }
+.section_itemAvatar__hbvrW {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted, #f3f4f6);
+  color: var(--muted-foreground, #6b7280);
+  border: 1px solid var(--border, #e5e7eb);
+}
+.section_itemText__Qa_ed { display: grid; gap: 2px; }
+.section_itemTitle__UZ3lH { font-weight: 600; color: var(--foreground, #111827); }
+.section_itemSub__XTCZi { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted-foreground, #6b7280); }
+
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[3]!./components/ui/button.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+.button_button__tvyt7 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms, border-color 150ms, opacity 150ms;
+  outline: none;
+}
+
+.button_button__tvyt7:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.button_button__tvyt7:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Variants */
+.button_variantDefault__CZMgn {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.button_variantDefault__CZMgn:hover { opacity: 0.9; }
+
+.button_variantDestructive__OV1Nf {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+.button_variantDestructive__OV1Nf:hover { opacity: 0.9; }
+
+.button_variantOutline__ts8mV {
+  background-color: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+}
+.button_variantOutline__ts8mV:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.button_variantSecondary__zi_DT {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.button_variantSecondary__zi_DT:hover { opacity: 0.8; }
+
+.button_variantGhost__G0XCu {
+  background-color: transparent;
+  color: inherit;
+}
+.button_variantGhost__G0XCu:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.button_variantLink__y9Ajy {
+  background: transparent;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Sizes */
+.button_sizeDefault__KLSvx { height: 2.5rem; padding: 0 1rem; }
+.button_sizeSm__MEhPw { height: 2.25rem; padding: 0 0.75rem; border-radius: 0.375rem; }
+.button_sizeLg__5Jgui { height: 2.75rem; padding: 0 2rem; border-radius: 0.5rem; }
+.button_sizeIcon__CxGY5 { height: 2.5rem; width: 2.5rem; padding: 0; }
+
+
+
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[3]!./components/ui/rider-loader.module.css ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+.rider-loader_wrap__H062e { display: grid; place-items: center; width: min(560px, 92vw); }
+.rider-loader_scene__qRwCQ { position: relative; width: 100%; height: 120px; overflow: hidden; }
+.rider-loader_road__9oxPS { position: absolute; bottom: 18px; left: 0; right: 0; height: 6px; background: #cfd4da; }
+.rider-loader_dashes__yC8Hu { position: absolute; bottom: 20px; left: -200%; right: 0; height: 2px; background: repeating-linear-gradient(90deg, #6b7280 0 40px, transparent 40px 80px); animation: rider-loader_move__Gs9bz 3s linear infinite; }
+
+.rider-loader_rider__ux_Vp { position: absolute; bottom: 26px; left: -120px; width: 80px; height: 48px; animation: rider-loader_ride__DF2dr 4.5s ease-in-out infinite; will-change: transform; }
+
+.rider-loader_label__dLmcR { margin-top: 12px; font-weight: 600; color: #374151; text-align: center; }
+
+@keyframes rider-loader_move__Gs9bz { to { transform: translateX(200%); } }
+@keyframes rider-loader_ride__DF2dr {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(calc(50vw + 120px)) translateY(-2px); }
+  100% { transform: translateX(calc(100vw + 240px)) translateY(0); }
+}
+
+/* Subtle wheel bounce */
+.rider-loader_wheel___IylG { transform-origin: center; animation: rider-loader_spin__lNP7h 1.8s linear infinite; }
+@keyframes rider-loader_spin__lNP7h { to { transform: rotate(360deg); } }
+
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[3]!./components/ui/skeleton.module.css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+.skeleton_skeleton__IrghC {
+  animation: skeleton_pulse__4PF8X 1.5s ease-in-out infinite;
+  border-radius: 0.375rem;
+  background: var(--muted);
+}
+
+@keyframes skeleton_pulse__4PF8X {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+

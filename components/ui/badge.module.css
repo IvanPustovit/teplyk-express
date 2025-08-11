@@ -1,0 +1,9 @@
+.root { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid var(--border); padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; }
+.variantDefault { border-color: transparent; background-color: var(--primary); color: var(--primary-foreground); }
+.variantDefault:hover { opacity: .8; }
+.variantSecondary { border-color: transparent; background-color: var(--secondary); color: var(--secondary-foreground); }
+.variantSecondary:hover { opacity: .8; }
+.variantDestructive { border-color: transparent; background-color: var(--destructive); color: var(--destructive-foreground); }
+.variantDestructive:hover { opacity: .8; }
+.variantOutline { color: var(--foreground); }
+

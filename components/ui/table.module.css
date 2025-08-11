@@ -1,0 +1,13 @@
+.wrapper { position: relative; width: 100%; overflow: auto; }
+.table { width: 100%; caption-side: bottom; font-size: 0.875rem; }
+.headerRow { border-bottom: 1px solid var(--border); }
+.body { }
+.bodyRow:last-child { border-bottom: 0; }
+.row { border-bottom: 1px solid var(--border); transition: background-color 150ms; }
+.row:hover { background-color: color-mix(in hsl, var(--muted) 50%, transparent); }
+.row[data-state="selected"] { background-color: var(--muted); }
+.th { height: 3rem; padding: 0 1rem; text-align: left; vertical-align: middle; font-weight: 500; color: var(--muted-foreground); }
+.td { padding: 1rem; vertical-align: middle; }
+.caption { margin-top: 1rem; font-size: 0.875rem; color: var(--muted-foreground); }
+
+

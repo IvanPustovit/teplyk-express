@@ -1,0 +1,25 @@
+.item { border-bottom: 1px solid var(--border); }
+
+.header { display: flex; }
+
+.trigger {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0; /* py-4 */
+  font-weight: 500;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.trigger:hover { text-decoration: underline; }
+
+.chevron { width: 1rem; height: 1rem; flex-shrink: 0; transition: transform .2s ease; }
+.trigger[data-state="open"] .chevron { transform: rotate(180deg); }
+
+.content {
+  overflow: hidden;
+  font-size: 0.875rem; /* text-sm */
+  transition: height .2s ease, opacity .2s ease;
+}
+
+.inner { padding-bottom: 1rem; padding-top: 0; }

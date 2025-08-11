@@ -1,0 +1,11 @@
+{
+  "/api/categories/route": "app/api/categories/route.js",
+  "/api/partners/route": "app/api/partners/route.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/admin/settlements/page": "app/admin/settlements/page.js",
+  "/admin/orders/page": "app/admin/orders/page.js",
+  "/admin/users/page": "app/admin/users/page.js",
+  "/admin/customers/page": "app/admin/customers/page.js"
+}

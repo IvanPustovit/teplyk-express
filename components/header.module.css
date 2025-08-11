@@ -1,0 +1,84 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb; /* gray-200 */
+}
+
+.container {
+  max-width: 80rem; /* 1280px */
+  margin: 0 auto;
+  padding-left: 1rem; /* 16 */
+  padding-right: 1rem;
+}
+@media (min-width: 640px) { /* sm */
+  .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) { /* lg */
+  .container { padding-left: 2rem; padding-right: 2rem; }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem; /* 64 */
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+}
+
+.brandLink { flex-shrink: 0; text-decoration: none; }
+.brandTitle {
+  font-size: 1.5rem; /* 24 */
+  line-height: 2rem;
+  font-weight: 700;
+  color: #0ea5e9; /* primary blue */
+  display: flex;
+  align-items: center;
+}
+.brandIcon { color: #22c55e; /* secondary green */ margin-right: 0.5rem; width: 1.5rem; height: 1.5rem; }
+
+.nav { display: none; }
+@media (min-width: 768px) { /* md */
+  .nav { display: flex; gap: 2rem; margin-left: 2rem; }
+}
+.navLink {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563; /* gray-600 */
+  transition: color 150ms ease;
+  border-bottom: 2px solid transparent;
+}
+.navLink:hover { color: #0ea5e9; }
+.navLinkActive { color: #0ea5e9; border-bottom-color: #0ea5e9; }
+
+.actions { display: flex; align-items: center; gap: 1rem; }
+.trackBtn { color: #4b5563; }
+.trackBtn:hover { color: #0ea5e9; }
+
+.icon4 { width: 1rem; height: 1rem; }
+.icon5 { width: 1.25rem; height: 1.25rem; }
+.iconMr2 { margin-right: 0.5rem; }
+
+.userBtn { position: relative; width: 2rem; height: 2rem; border-radius: 9999px; }
+
+.dropdownContent { width: 14rem; }
+.dropdownLabel { font-weight: 400; }
+.userInfo { display: flex; flex-direction: column; gap: 0.25rem; }
+.userName { font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
+.userEmail { font-size: 0.75rem; line-height: 1rem; color: #6b7280; }
+
+.mobileToggle { display: none !important; }
+@media (max-width: 767.98px) { /* < md */
+  .mobileToggle { display: inline-flex !important; }
+}
+
+.mobileNav { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.mobileLink { display: block; padding: 0.5rem 0.75rem; font-size: 1rem; font-weight: 500; color: #4b5563; transition: color 150ms ease; }
+.mobileLink:hover { color: #0ea5e9; }
+.mobileLinkActive { color: #0ea5e9; }

@@ -1,0 +1,1211 @@
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тепличка Delivery - Доставка товарів та послуг</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1E40AF',
+                        'secondary-green': '#059669',
+                        'accent-blue': '#3B82F6',
+                        'success-green': '#10B981'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-inter bg-gray-50 text-gray-900">
+
+    <!-- @COMPONENT: Header [navigation, user authentication] -->
+    <header class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary-blue">
+                            <i class="fas fa-truck text-secondary-green mr-2"></i>
+                            Тепличка Delivery
+                        </h1>
+                    </div>
+                    <nav class="hidden md:ml-8 md:flex md:space-x-8">
+                        <a href="#home" class="text-gray-900 hover:text-primary-blue px-3 py-2 text-sm font-medium border-b-2 border-primary-blue">Головна</a>
+                        <a href="#catalog" class="text-gray-600 hover:text-primary-blue px-3 py-2 text-sm font-medium">Каталог</a>
+                        <a href="#partners" class="text-gray-600 hover:text-primary-blue px-3 py-2 text-sm font-medium">Партнери</a>
+                        <a href="#contacts" class="text-gray-600 hover:text-primary-blue px-3 py-2 text-sm font-medium">Контакти</a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button data-event="click:toggleOrderStatus" class="text-gray-600 hover:text-primary-blue">
+                        <i class="fas fa-search text-lg"></i>
+                        <span class="ml-2 hidden sm:inline">Статус замовлення</span>
+                    </button>
+                    <button data-event="click:openAuth" class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-user mr-2"></i>
+                        Увійти
+                    </button>
+                    <button class="md:hidden text-gray-600" data-event="click:toggleMobileMenu">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-primary-blue">Головна</a>
+                <a href="#catalog" class="block px-3 py-2 text-base font-medium text-gray-600">Каталог</a>
+                <a href="#partners" class="block px-3 py-2 text-base font-medium text-gray-600">Партнери</a>
+                <a href="#contacts" class="block px-3 py-2 text-base font-medium text-gray-600">Контакти</a>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section [main value proposition, quick order] -->
+    <section id="home" class="relative bg-gradient-to-br from-primary-blue to-accent-blue text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                        Швидка доставка по
+                        <span class="text-secondary-green">Теплицькій ОТГ</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-blue-100">
+                        Замовляйте товари та послуги від місцевих партнерів. Доставимо за 30-60 хвилин!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button data-event="click:openQuickOrder" class="bg-secondary-green hover:bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center">
+                            <i class="fas fa-shopping-cart mr-3"></i>
+                            Зробити замовлення
+                        </button>
+                        <button data-event="click:scrollToCatalog" class="border-2 border-white text-white hover:bg-white hover:text-primary-blue px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+                            Переглянути каталог
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Modern delivery illustration with Ukrainian elements -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/20 rounded-xl p-4 text-center">
+                                <i class="fas fa-clock text-3xl text-secondary-green mb-2"></i>
+                                <div class="text-sm font-semibold">30-60 хв</div>
+                                <div class="text-xs opacity-80">Час доставки</div>
+                            </div>
+                            <div class="bg-white/20 rounded-xl p-4 text-center">
+                                <i class="fas fa-map-marker-alt text-3xl text-secondary-green mb-2"></i>
+                                <div class="text-sm font-semibold">Вся ОТГ</div>
+                                <div class="text-xs opacity-80">Зона покриття</div>
+                            </div>
+                            <div class="bg-white/20 rounded-xl p-4 text-center">
+                                <i class="fas fa-store text-3xl text-secondary-green mb-2"></i>
+                                <div class="text-sm font-semibold" data-mock="true">50+</div>
+                                <div class="text-xs opacity-80">Партнерів</div>
+                            </div>
+                            <div class="bg-white/20 rounded-xl p-4 text-center">
+                                <i class="fas fa-star text-3xl text-secondary-green mb-2"></i>
+                                <div class="text-sm font-semibold" data-mock="true">4.8</div>
+                                <div class="text-xs opacity-80">Рейтинг</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Service Categories [quick access to main services] -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Наші послуги</h2>
+                <p class="text-gray-600 text-lg">Все необхідне для комфортного життя в Теплицькій ОТГ</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- @MAP: serviceCategories.map(category => ( -->
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-event="click:filterByCategory" data-category="food">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-orange-200 transition-colors">
+                        <i class="fas fa-utensils text-2xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Їжа та напої</h3>
+                    <p class="text-gray-600 mb-4">Ресторани, кафе, продуктові магазини</p>
+                    <div class="text-sm text-gray-500" data-mock="true">12 партнерів</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-event="click:filterByCategory" data-category="grocery">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-green-200 transition-colors">
+                        <i class="fas fa-shopping-basket text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Продукти</h3>
+                    <p class="text-gray-600 mb-4">Свіжі продукти та товари першої необхідності</p>
+                    <div class="text-sm text-gray-500" data-mock="true">8 партнерів</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-event="click:filterByCategory" data-category="pharmacy">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-red-200 transition-colors">
+                        <i class="fas fa-pills text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Аптеки</h3>
+                    <p class="text-gray-600 mb-4">Ліки та товари для здоров'я</p>
+                    <div class="text-sm text-gray-500" data-mock="true">5 партнерів</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-event="click:filterByCategory" data-category="services">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
+                        <i class="fas fa-tools text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Послуги</h3>
+                    <p class="text-gray-600 mb-4">Ремонт, прибирання, інші послуги</p>
+                    <div class="text-sm text-gray-500" data-mock="true">15 партнерів</div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Service Categories -->
+
+    <!-- @COMPONENT: Product Catalog [filterable product listing] -->
+    <section id="catalog" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white rounded-xl p-6 sticky top-24">
+                        <h3 class="text-lg font-semibold mb-4">Фільтри</h3>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Категорія</label>
+                            <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="filters.category">
+                                <option value="">Всі категорії</option>
+                                <option value="food">Їжа та напої</option>
+                                <option value="grocery">Продукти</option>
+                                <option value="pharmacy">Аптеки</option>
+                                <option value="services">Послуги</option>
+                            </select>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ціна (₴)</label>
+                            <div class="flex gap-2">
+                                <input type="number" placeholder="Від" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="filters.priceFrom">
+                                <input type="number" placeholder="До" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="filters.priceTo">
+                            </div>
+                        </div>
+
+                        <!-- Delivery Time -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Час доставки</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="delivery_time" value="30" class="text-primary-blue focus:ring-primary-blue">
+                                    <span class="ml-2 text-sm">До 30 хв</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="delivery_time" value="60" class="text-primary-blue focus:ring-primary-blue">
+                                    <span class="ml-2 text-sm">До 1 години</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="delivery_time" value="120" class="text-primary-blue focus:ring-primary-blue">
+                                    <span class="ml-2 text-sm">До 2 годин</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-primary-blue text-white py-3 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:applyFilters">
+                            Застосувати фільтри
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Каталог товарів та послуг</h2>
+                        <div class="flex items-center gap-4">
+                            <select class="border border-gray-300 rounded-lg px-3 py-2" data-bind="sortBy">
+                                <option value="popular">За популярністю</option>
+                                <option value="price_asc">За ціною (зростання)</option>
+                                <option value="price_desc">За ціною (спадання)</option>
+                                <option value="rating">За рейтингом</option>
+                            </select>
+                            <div class="flex border border-gray-300 rounded-lg">
+                                <button class="p-2 bg-primary-blue text-white rounded-l-lg" data-event="click:setGridView">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="p-2 text-gray-600 rounded-r-lg hover:bg-gray-100" data-event="click:setListView">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- @MAP: products.map(product => ( -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Fresh borscht soup with sour cream and herbs in a traditional Ukrainian bowl -->
+                            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Борщ традиційний" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full" data-mock="true">Їжа</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">30 хв</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Борщ традиційний</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Ресторан "Українські страви"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Домашній борщ зі свіжими овочами та м'ясом</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">120 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.8</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="1">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Fresh bread loaves and pastries displayed on a bakery counter -->
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Хліб свіжий" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full" data-mock="true">Продукти</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">45 хв</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Хліб житній</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Пекарня "Золоте зерно"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Свіжий житній хліб власного виробництва</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">25 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.9</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="2">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Modern pharmacy interior with medicine shelves and healthcare products -->
+                            <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Вітаміни" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full" data-mock="true">Аптека</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">20 хв</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Вітаміни групи B</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Аптека "Здоров'я+"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Комплекс вітамінів для підтримки імунітету</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">180 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.7</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="3">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Professional cleaning service with modern equipment and supplies -->
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Прибирання квартири" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full" data-mock="true">Послуги</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">2 год</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Прибирання квартири</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Клінінг "Чисто Pro"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Якісне прибирання 2-кімнатної квартири</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">800 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.9</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="4">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Ukrainian varenyky dumplings with sour cream and onions -->
+                            <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Вареники з картоплею" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full" data-mock="true">Їжа</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">35 хв</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Вареники з картоплею</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Кафе "Домашня кухня"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Домашні вареники з картоплею та цибулею</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">95 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.6</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="5">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                            <!-- Fresh milk bottle and dairy products on a farm background -->
+                            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Молоко фермерське" class="w-full h-48 object-cover" data-mock-image="true">
+                            <div class="p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full" data-mock="true">Продукти</span>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span data-mock="true">40 хв</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-1" data-mock="true">Молоко фермерське</h3>
+                                <p class="text-gray-600 text-sm mb-2" data-mock="true">Молочна ферма "Рідне село"</p>
+                                <p class="text-gray-500 text-sm mb-3" data-mock="true">Свіже молоко від місцевої ферми, 1л</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-lg font-bold text-primary-blue" data-mock="true">35 ₴</span>
+                                        <div class="ml-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span data-mock="true">4.8</span>
+                                        </div>
+                                    </div>
+                                    <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:addToCart" data-product-id="6">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Додати
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-12 flex justify-center">
+                        <nav class="flex items-center space-x-2">
+                            <button class="px-3 py-2 text-gray-500 hover:text-primary-blue" data-event="click:previousPage">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="px-3 py-2 bg-primary-blue text-white rounded">1</button>
+                            <button class="px-3 py-2 text-gray-500 hover:text-primary-blue" data-mock="true">2</button>
+                            <button class="px-3 py-2 text-gray-500 hover:text-primary-blue" data-mock="true">3</button>
+                            <button class="px-3 py-2 text-gray-500 hover:text-primary-blue" data-event="click:nextPage">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Product Catalog -->
+
+    <!-- @COMPONENT: Order Form Modal [order placement workflow] -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Оформити замовлення</h2>
+                <button class="text-gray-500 hover:text-gray-700" data-event="click:closeOrderModal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- @STATE: orderStep:string = 'details' -->
+            <div class="space-y-6">
+                <!-- Step 1: Order Details -->
+                <div id="step-details">
+                    <h3 class="text-lg font-semibold mb-4">1. Контактні дані</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ім'я *</label>
+                            <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.firstName" placeholder="Введіть ваше ім'я">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Прізвище *</label>
+                            <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.lastName" placeholder="Введіть ваше прізвище">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Телефон *</label>
+                            <input type="tel" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.phone" placeholder="+380 XX XXX XX XX">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Delivery Address -->
+                <div id="step-address">
+                    <h3 class="text-lg font-semibold mb-4">2. Адреса доставки</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Населений пункт *</label>
+                            <select required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.city">
+                                <option value="">Оберіть населений пункт</option>
+                                <option value="teplytsia" data-mock="true">Теплиця</option>
+                                <option value="pidmykhailya" data-mock="true">Підмихайля</option>
+                                <option value="krasne" data-mock="true">Красне</option>
+                                <option value="berehove" data-mock="true">Берегове</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Вулиця *</label>
+                                <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.street" placeholder="Назва вулиці">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Будинок *</label>
+                                <input type="text" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.building" placeholder="№ будинку">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Квартира</label>
+                                <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.apartment" placeholder="№ квартири">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Під'їзд</label>
+                                <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.entrance" placeholder="№ під'їзду">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Поверх</label>
+                                <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="order.floor" placeholder="№ поверху">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Коментар до адреси</label>
+                            <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" rows="2" data-bind="order.addressComment" placeholder="Додаткова інформація для кур'єра"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Delivery Options -->
+                <div id="step-delivery">
+                    <h3 class="text-lg font-semibold mb-4">3. Варіанти доставки та оплати</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Час доставки</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="delivery_type" value="asap" class="text-primary-blue focus:ring-primary-blue" checked>
+                                    <div class="ml-3">
+                                        <div class="font-medium">Якнайшвидше</div>
+                                        <div class="text-sm text-gray-600">Доставимо протягом 30-60 хвилин</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="delivery_type" value="scheduled" class="text-primary-blue focus:ring-primary-blue">
+                                    <div class="ml-3 flex-1">
+                                        <div class="font-medium">Запланована доставка</div>
+                                        <div class="text-sm text-gray-600">Оберіть зручний час</div>
+                                        <div class="mt-2 grid grid-cols-2 gap-2">
+                                            <input type="date" class="border border-gray-300 rounded px-2 py-1 text-sm" data-bind="order.scheduledDate">
+                                            <input type="time" class="border border-gray-300 rounded px-2 py-1 text-sm" data-bind="order.scheduledTime">
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Спосіб оплати</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="cash" class="text-primary-blue focus:ring-primary-blue" checked>
+                                    <i class="fas fa-money-bill ml-3 text-green-600"></i>
+                                    <span class="ml-3">Готівкою при отриманні</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="card" class="text-primary-blue focus:ring-primary-blue">
+                                    <i class="fas fa-credit-card ml-3 text-blue-600"></i>
+                                    <span class="ml-3">Карткою кур'єру</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="online" class="text-primary-blue focus:ring-primary-blue">
+                                    <i class="fas fa-globe ml-3 text-purple-600"></i>
+                                    <span class="ml-3">Онлайн оплата</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Коментар до замовлення</label>
+                            <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-blue focus:border-transparent" rows="3" data-bind="order.comment" placeholder="Додаткові побажання або інформація"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="font-semibold mb-3">Підсумок замовлення</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Вартість товарів:</span>
+                            <span data-bind="order.subtotal" data-mock="true">450 ₴</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Доставка:</span>
+                            <span data-bind="order.deliveryFee" data-mock="true">30 ₴</span>
+                        </div>
+                        <div class="border-t pt-2 flex justify-between font-semibold">
+                            <span>Загалом:</span>
+                            <span data-bind="order.total" data-mock="true">480 ₴</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="w-full bg-secondary-green text-white py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transition-colors" data-event="click:submitOrder" data-implementation="Should validate form and submit order">
+                    <i class="fas fa-check mr-2"></i>
+                    Підтвердити замовлення
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Order Form Modal -->
+
+    <!-- @COMPONENT: Partners Section [local business showcase] -->
+    <section id="partners" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Наші партнери</h2>
+                <p class="text-gray-600 text-lg">Місцеві підприємства та підприємці Теплицької ОТГ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: partners.map(partner => ( -->
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Ukrainian restaurant interior with traditional decor and wooden tables -->
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Ресторан Українські страви" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Ресторан "Українські страви"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Їжа та напої</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.8</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Традиційна українська кухня з домашніми стравами. Працюємо з 8:00 до 22:00.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">30-45 хв</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути меню
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Modern grocery store with fresh produce and organized shelves -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Продуктовий магазин" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Супермаркет "Добробут"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Продукти харчування</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.6</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Широкий асортимент продуктів та товарів першої необхідності. Щоденно з 7:00 до 23:00.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">45-60 хв</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути товари
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Modern pharmacy with professional healthcare environment -->
+                    <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Аптека" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Аптека "Здоров'я+"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Медикаменти</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.9</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Ліки, вітаміни та товари для здоров'я. Консультація фармацевта. Працюємо цілодобово.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">15-30 хв</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути товари
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Professional cleaning team with modern equipment -->
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Клінінгова служба" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Клінінг "Чисто Pro"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Послуги прибирання</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.9</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Професійне прибирання квартир, будинків та офісів. Використовуємо екологічні засоби.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">2-4 год</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути послуги
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Artisan bakery with fresh bread and pastries -->
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Пекарня" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Пекарня "Золоте зерно"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Хлібобулочні вироби</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.7</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Свіжий хліб та випічка власного виробництва. Випікаємо щодня з ранку.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">30-45 хв</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути асортимент
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                    <!-- Local farm with dairy cows and fresh milk products -->
+                    <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Молочна ферма" class="w-full h-40 object-cover rounded-lg mb-4" data-mock-image="true">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-lg" data-mock="true">Ферма "Рідне село"</h3>
+                            <p class="text-gray-600 text-sm" data-mock="true">Молочні продукти</p>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span data-mock="true">4.8</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-mock="true">Свіжі молочні продукти від місцевої ферми. Екологічно чиста продукція.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-mock="true">45-60 хв</span>
+                        </div>
+                        <button class="bg-primary-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:viewPartnerProducts">
+                            Переглянути продукцію
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-secondary-green text-white px-8 py-3 rounded-lg hover:bg-green-600 transition-colors" data-event="click:applyToBecomePartner">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Стати партнером
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Partners Section -->
+
+    <!-- @COMPONENT: Order Status Tracker [order tracking interface] -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Відстежити замовлення</h2>
+                <p class="text-gray-600 text-lg">Введіть номер замовлення для перегляду статусу</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <input type="text" placeholder="Введіть номер замовлення (наприклад: #ТД-001234)" class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-blue focus:border-transparent" data-bind="trackingNumber">
+                    <button class="bg-primary-blue text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:trackOrder" data-implementation="Should validate order number and fetch order status">
+                        <i class="fas fa-search mr-2"></i>
+                        Знайти замовлення
+                    </button>
+                </div>
+
+                <!-- Mock Order Status Display -->
+                <div id="orderStatus" class="hidden">
+                    <div class="border-l-4 border-primary-blue bg-blue-50 p-4 rounded-r-lg mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-info-circle text-primary-blue mr-2"></i>
+                            <span class="font-semibold">Замовлення #ТД-001234</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1" data-mock="true">Замовлено 15 грудня 2024, 14:30</p>
+                    </div>
+
+                    <!-- Status Timeline -->
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-success-green rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <div class="font-semibold text-success-green">Замовлення прийнято</div>
+                                <div class="text-sm text-gray-500" data-mock="true">15 грудня, 14:30</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-success-green rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-sm"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <div class="font-semibold text-success-green">Готується партнером</div>
+                                <div class="text-sm text-gray-500" data-mock="true">15 грудня, 14:45</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary-blue rounded-full flex items-center justify-center">
+                                <i class="fas fa-truck text-white text-sm"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <div class="font-semibold text-primary-blue">Передано кур'єру</div>
+                                <div class="text-sm text-gray-500" data-mock="true">15 грудня, 15:15</div>
+                                <div class="text-sm text-primary-blue mt-1">
+                                    <i class="fas fa-user mr-1"></i>
+                                    Кур'єр: Олексій (+380 XX XXX XX XX)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-gray-500 text-sm"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <div class="font-semibold text-gray-500">Доставлено</div>
+                                <div class="text-sm text-gray-400">Очікується</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Tracking -->
+                    <div class="mt-8 bg-blue-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-semibold text-primary-blue">Відстеження в реальному часі</h4>
+                            <div class="text-sm text-gray-600">
+                                <i class="fas fa-clock mr-1"></i>
+                                Орієнтовний час доставки: 15:45
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-map-marker-alt mr-1 text-secondary-green"></i>
+                            Кур'єр прямує до вас. Відстань: ~2 км
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Order Status Tracker -->
+
+    <!-- @COMPONENT: Contact Section [contact info and delivery map] -->
+    <section id="contacts" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Контакти та зона доставки</h2>
+                <p class="text-gray-600 text-lg">Ми працюємо на всій території Теплицької ОТГ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Зв'яжіться з нами</h3>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary-blue rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-semibold">Телефон підтримки</div>
+                                <div class="text-gray-600" data-mock="true">+380 XX XXX XX XX</div>
+                                <div class="text-sm text-gray-500">Цілодобово</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary-green rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-semibold">Email</div>
+                                <div class="text-gray-600" data-mock="true">info@teplytsia-delivery.ua</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                                <i class="fab fa-telegram text-white"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-semibold">Telegram</div>
+                                <div class="text-gray-600" data-mock="true">@teplytsia_delivery_bot</div>
+                                <div class="text-sm text-gray-500">Замовляйте через бота</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-semibold">Офіс</div>
+                                <div class="text-gray-600" data-mock="true">вул. Центральна, 15, смт Теплиця</div>
+                                <div class="text-sm text-gray-500">Пн-Пт: 9:00-18:00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h4 class="font-semibold mb-4">Години роботи доставки</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Понеділок - П'ятниця</span>
+                                <span data-mock="true">8:00 - 23:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Субота - Неділя</span>
+                                <span data-mock="true">9:00 - 22:00</span>
+                            </div>
+                            <div class="pt-2 border-t text-center text-gray-600">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                Деякі партнери працюють цілодобово
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Zone Map -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Зона доставки</h3>
+                    
+                    <!-- Mock Map Interface -->
+                    <div class="bg-gray-100 rounded-lg p-4 h-96 relative overflow-hidden">
+                        <!-- @FUNCTIONALITY: This should integrate with a real mapping service like Google Maps or OpenStreetMap -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-primary-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-map text-white text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg mb-2">Інтерактивна карта</h4>
+                                <p class="text-gray-600 mb-4">Зона доставки Теплицької ОТГ</p>
+                                <button class="bg-secondary-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors" data-event="click:loadMap" data-implementation="Should integrate with mapping service">
+                                    <i class="fas fa-play mr-2"></i>
+                                    Завантажити карту
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Legend -->
+                        <div class="absolute bottom-4 left-4 bg-white rounded-lg p-3 shadow-lg">
+                            <div class="text-sm font-semibold mb-2">Легенда:</div>
+                            <div class="space-y-1 text-xs">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-secondary-green rounded-full mr-2"></div>
+                                    <span>Зона доставки</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-primary-blue rounded-full mr-2"></div>
+                                    <span>Партнери</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Areas List -->
+                    <div class="mt-6">
+                        <h4 class="font-semibold mb-4">Населені пункти, які ми обслуговуємо:</h4>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Теплиця
+                            </div>
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Підмихайля
+                            </div>
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Красне
+                            </div>
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Берегове
+                            </div>
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Великі Геївці
+                            </div>
+                            <div class="flex items-center" data-mock="true">
+                                <i class="fas fa-check text-secondary-green mr-2"></i>
+                                Малі Геївці
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-gray-600">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Мінімальна сума замовлення: 50 ₴. Безкоштовна доставка від 300 ₴.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Section -->
+
+    <!-- @COMPONENT: Footer [site navigation and legal info] -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-truck text-secondary-green mr-2"></i>
+                        Тепличка Delivery
+                    </h3>
+                    <p class="text-gray-300 mb-4">Швидка та надійна доставка товарів і послуг по всій території Теплицької ОТГ.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Швидкі посилання</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-colors">Головна</a></li>
+                        <li><a href="#catalog" class="text-gray-300 hover:text-white transition-colors">Каталог</a></li>
+                        <li><a href="#partners" class="text-gray-300 hover:text-white transition-colors">Партнери</a></li>
+                        <li><a href="#contacts" class="text-gray-300 hover:text-white transition-colors">Контакти</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Про нас</a></li>
+                    </ul>
+                </div>
+
+                <!-- For Partners -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Для партнерів</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Стати партнером</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Умови співпраці</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Кабінет партнера</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Техпідтримка</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Підтримка</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300" data-mock="true">+380 XX XXX XX XX</li>
+                        <li class="text-gray-300" data-mock="true">info@teplytsia-delivery.ua</li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Умови використання</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">Політика конфіденційності</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 Тепличка Delivery. Всі права захищені.</p>
+                <p class="text-gray-500 text-sm mt-2">Розроблено для Теплицької об'єднаної територіальної громади</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Fixed Order Button -->
+    <button class="fixed bottom-6 right-6 bg-secondary-green text-white w-16 h-16 rounded-full shadow-lg hover:bg-green-600 transition-colors z-40" data-event="click:openQuickOrder">
+        <i class="fas fa-shopping-cart text-xl"></i>
+    </button>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('[data-event="click:toggleMobileMenu"]');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Order modal functionality
+            const orderModal = document.getElementById('orderModal');
+            const openOrderButtons = document.querySelectorAll('[data-event="click:openQuickOrder"]');
+            const closeOrderButton = document.querySelector('[data-event="click:closeOrderModal"]');
+
+            openOrderButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    orderModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            if (closeOrderButton) {
+                closeOrderButton.addEventListener('click', function() {
+                    orderModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+
+            // Order status tracking demo
+            const trackOrderButton = document.querySelector('[data-event="click:trackOrder"]');
+            const orderStatusSection = document.getElementById('orderStatus');
+
+            if (trackOrderButton && orderStatusSection) {
+                trackOrderButton.addEventListener('click', function() {
+                    const trackingInput = document.querySelector('[data-bind="trackingNumber"]');
+                    if (trackingInput && trackingInput.value.trim()) {
+                        orderStatusSection.classList.remove('hidden');
+                        trackingInput.value = '#ТД-001234'; // Demo order number
+                    }
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add to cart animation
+            document.querySelectorAll('[data-event="click:addToCart"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check mr-1"></i>Додано';
+                    this.classList.add('bg-success-green');
+                    this.classList.remove('bg-secondary-green');
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('bg-success-green');
+                        this.classList.add('bg-secondary-green');
+                    }, 2000);
+                });
+            });
+
+            // Form validation placeholder
+            const orderForm = document.querySelector('#orderModal form');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form validation and submission
+                    alert('Замовлення відправлено! (Демо режим)');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
