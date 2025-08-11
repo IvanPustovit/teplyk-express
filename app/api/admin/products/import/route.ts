@@ -42,9 +42,9 @@ export async function POST(request: NextRequest) {
     const file = form.get('file') as File | null
     if (!file) return NextResponse.json({ error: 'Excel файл не надіслано' }, { status: 400 })
 
-    const buf = Buffer.from(await file.arrayBuffer())
+    const ab = await file.arrayBuffer()
     const wb = new ExcelJS.Workbook()
-    await wb.xlsx.load(buf)
+    await wb.xlsx.load(ab as any)
     const ws = wb.worksheets[0]
     if (!ws) return NextResponse.json({ error: 'Порожній файл' }, { status: 400 })
 
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Build map of embedded images: key by row and col
-    const embeddedByCell = new Map<string, { buffer: Buffer, extension: string, contentType?: string }>()
+    const embeddedByCell = new Map<string, { buffer: Buffer, extension: string }>()
     const images = (ws as any).getImages?.() as Array<{ imageId: number, range: { tl?: { row?: number, col?: number, nativeRow?: number, nativeCol?: number }, topLeft?: { row?: number, col?: number }, row?: number, col?: number } }> | undefined
     if (images && images.length) {
       for (const img of images) {
@@ -103,10 +103,11 @@ export async function POST(request: NextRequest) {
         const row = (tl?.row ?? 0) + 1
         const col = (tl?.col ?? 0) + 1
         const key = `${row}:${col}`
-        const buffer: Buffer = Buffer.isBuffer(meta.buffer) ? meta.buffer : Buffer.from(meta.buffer)
-        const contentType = meta.contentType as string | undefined
-        const extension = (meta.extension as string) || (contentType === 'image/jpeg' ? 'jpeg' : 'png')
-        embeddedByCell.set(key, { buffer, extension, contentType })
+        const rawBuf = (meta as any).buffer as Buffer | Uint8Array | ArrayBuffer | undefined
+        if (!rawBuf) continue
+        const buffer: Buffer = Buffer.isBuffer(rawBuf) ? (rawBuf as Buffer) : Buffer.from(rawBuf as any)
+        const extension = (meta.extension as string) || 'png'
+        embeddedByCell.set(key, { buffer, extension })
       }
     }
 
@@ -185,7 +186,8 @@ export async function POST(request: NextRequest) {
         const key = `${rIndex}:${imageCol}`
         const emb = embeddedByCell.get(key)
         if (emb) {
-          const mime = emb.contentType || (emb.extension === 'jpeg' ? 'image/jpeg' : `image/${emb.extension}`)
+          const ext = emb.extension.toLowerCase()
+          const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : `image/${ext}`
           imageUrl = await saveImage(emb.buffer, mime)
         }
       }

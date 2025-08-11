@@ -394,7 +394,7 @@ export default function AdminOrdersPage() {
                   <label style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>Будинок</label>
                   <input value={form.building} onChange={e => setForm(f => ({ ...f, building: e.target.value }))} className="input" style={{ padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 8 }} />
                 </div>
-                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   <div>
                     <label style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>Квартира</label>
                     <input value={form.apartment} onChange={e => setForm(f => ({ ...f, apartment: e.target.value }))} className="input" style={{ padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 8 }} />
@@ -404,7 +404,7 @@ export default function AdminOrdersPage() {
                     <input value={form.entrance} onChange={e => setForm(f => ({ ...f, entrance: e.target.value }))} className="input" style={{ padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 8 }} />
                   </div>
                 </div>
-                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   <div>
                     <label style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>Поверх</label>
                     <input value={form.floor} onChange={e => setForm(f => ({ ...f, floor: e.target.value }))} className="input" style={{ padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 8 }} />
